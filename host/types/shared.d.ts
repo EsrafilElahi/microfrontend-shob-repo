@@ -1,14 +1,9 @@
-declare module "shared/ButtonShared" {
-  const ButtonShared: React.ComponentType<any>;
-  export default ButtonShared;
-}
-
-declare module "shared/Test" {
-  const Test: React.ComponentType;
-  export default Test;
-}
-
 declare module "shared/Button" {
-  const Button: any;
+  const Button: React.ComponentType;
   export default Button;
+}
+
+declare module "shared/shared" {
+  const Shared: React.ComponentType;
+  export default Shared;
 }

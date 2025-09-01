@@ -1,11 +1,12 @@
 'use client';
 
-import React, { Suspense } from 'react';
+import React, { Suspense, lazy } from 'react';
 import dynamic from 'next/dynamic';
-import ButtonShared from 'shared/ButtonShared'
 
-const Test = dynamic(() => import('shared/Test'), { ssr: false })
-const RemoteButton: any = dynamic(() => import('shared/Button'));
+
+
+const Button = dynamic(() => import('shared/Button'), { ssr: false })
+
 
 
 export default function Home() {
@@ -14,7 +15,7 @@ export default function Home() {
       <span>host app</span>
 
       <div>
-        <RemoteButton />
+        <Button />
       </div>
     </div>
   );

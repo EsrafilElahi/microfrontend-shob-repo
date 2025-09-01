@@ -11,6 +11,9 @@ importers:
       '@module-federation/nextjs-mf':
         specifier: next
         version: 0.0.0-next-20250828101728(@rspack/core@1.5.1(@swc/helpers@0.5.17))(next@14.2.32(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-jsx@5.1.1(react@18.3.1))(typescript@5.9.2)(webpack@5.101.3)
+      '@module-federation/utilities':
+        specifier: ^3.1.66
+        version: 3.1.66(next@14.2.32(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.101.3)
       next:
         specifier: ^14.0.3
         version: 14.2.32(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -427,8 +430,26 @@ packages:
   '@module-federation/sdk@0.18.0':
     resolution: {integrity: sha512-Lo/Feq73tO2unjmpRfyyoUkTVoejhItXOk/h5C+4cistnHbTV8XHrW/13fD5e1Iu60heVdAhhelJd6F898Ve9A==}
 
+  '@module-federation/sdk@0.18.3':
+    resolution: {integrity: sha512-tlBgF5pKXoiZ5hGRgafOpsktt0iafdjoH2O85ywPqvDGVK0DzfP8hs4qdUBJlKulP5PZoBtgTe7UiqyTbKJ7YQ==}
+
   '@module-federation/third-party-dts-extractor@0.0.0-next-20250828101728':
     resolution: {integrity: sha512-DJ/qNE/aXD2hJdtH2ywpMUOpA2tfXsW+OOtMoS0RD0ASypj4hfOntu7UiJeso4noB1bcRsX+8S991hFs5sre3Q==}
+
+  '@module-federation/utilities@3.1.66':
+    resolution: {integrity: sha512-G7IzytvwXmANMr0XBHbxRLPoi1ZY1L+sxi2NcL1VjyTIS2gCYmiyRVJCjlWI9oLEAJ+xg72wlTbq2nRVgb6lpw==}
+    peerDependencies:
+      next: '*'
+      react: ^16 || ^17 || ^18
+      react-dom: ^16 || ^17 || ^18
+      webpack: ^5.40.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@module-federation/webpack-bundler-runtime@0.0.0-next-20250828101728':
     resolution: {integrity: sha512-xxsmUTvNDj+/XmwQRywevhq72nM/SsfjSF2Ly0s8ouDvYqPGY6ij5t4wr4b/8w7pfVyJ2vXuqJ2u8ZZzoS+2kQ==}
@@ -3037,11 +3058,22 @@ snapshots:
 
   '@module-federation/sdk@0.18.0': {}
 
+  '@module-federation/sdk@0.18.3': {}
+
   '@module-federation/third-party-dts-extractor@0.0.0-next-20250828101728':
     dependencies:
       find-pkg: 2.0.0
       fs-extra: 9.1.0
       resolve: 1.22.8
+
+  '@module-federation/utilities@3.1.66(next@14.2.32(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.101.3)':
+    dependencies:
+      '@module-federation/sdk': 0.18.3
+      webpack: 5.101.3
+    optionalDependencies:
+      next: 14.2.32(@opentelemetry/api@1.9.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
 
   '@module-federation/webpack-bundler-runtime@0.0.0-next-20250828101728':
     dependencies:
