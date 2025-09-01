@@ -2,7 +2,7 @@ function App() {
 
   return (
     <>
-      <span>search app</span>
+      <span>shared app soltani</span>
     </>
   )
 }

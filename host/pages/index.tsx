@@ -1,22 +1,21 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+'use client';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import React, { Suspense } from 'react';
+import dynamic from 'next/dynamic';
+import ButtonShared from 'shared/ButtonShared'
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const Test = dynamic(() => import('shared/Test'), { ssr: false })
+const RemoteButton: any = dynamic(() => import('shared/Button'));
+
 
 export default function Home() {
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
+    <div>
       <span>host app</span>
+
+      <div>
+        <RemoteButton />
+      </div>
     </div>
   );
 }

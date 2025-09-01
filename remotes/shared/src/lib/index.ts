@@ -1,0 +1,1 @@
+export { testFunc } from './utils';
