@@ -22,12 +22,17 @@ const SharedPage = dynamic(
   }
 );
 
+const Button = dynamic(() => import('shared/Button'), { ssr: false })
+
 export default function Shared() {
+
+
   return (
     <>
       <span className='text-neutral-500'>inside host app</span>
       <div className='text-teal-400'>
         <SharedPage />
+        <Button />
       </div>
     </>
   )

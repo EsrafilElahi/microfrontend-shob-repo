@@ -1,22 +1,23 @@
 'use client';
 
-import React, { Suspense, lazy } from 'react';
 import dynamic from 'next/dynamic';
 
-
-
-const Button = dynamic(() => import('shared/Button'), { ssr: false })
-
-
+const HomePage = dynamic(
+  () => import('home/home'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="text-teal-400">Loading Shared Page...</div>
+      </div>
+    )
+  }
+);
 
 export default function Home() {
   return (
-    <div>
-      <span className='text-red-400'>host app</span>
-
-      <div>
-        <Button />
-      </div>
-    </div>
+    <>
+      <HomePage />
+    </>
   );
 }
