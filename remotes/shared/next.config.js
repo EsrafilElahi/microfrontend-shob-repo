@@ -7,23 +7,31 @@ const nextConfig = {
   webpack(config, { isServer }) {
     config.plugins.push(
       new NextFederationPlugin({
-        name: 'shared',
+        name: "shared",
         remotes: {},
-        filename: 'static/chunks/remoteEntry.js',
+        filename: "static/chunks/remoteEntry.js",
         exposes: {
-          './': './pages/index.tsx',
-          './shared': './pages/shared',
-          './Button': './components/Button'
+          "./": "./pages/index.tsx",
+          "./shared": "./pages/shared",
+          "./Button": "./components/Button",
+        },
+
+        shared: {
+          react: { singleton: true, eager: true },
+          "react-dom": { singleton: true, eager: true },
         },
 
         extraOptions: {
           exposePages: true,
+          automaticAsyncBoundary: true,
+          enableUrlLoaderFix: true,
+          skipSharingNextInternals: true, // این خط مهم است
         },
       })
     );
 
     return config;
-  }
+  },
 };
 
 module.exports = nextConfig;

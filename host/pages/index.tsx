@@ -12,7 +12,7 @@ const Button = dynamic(() => import('shared/Button'), { ssr: false })
 export default function Home() {
   return (
     <div>
-      <span>host app</span>
+      <span className='text-red-400'>host app</span>
 
       <div>
         <Button />

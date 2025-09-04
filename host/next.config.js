@@ -7,7 +7,7 @@ const CHECKOUT_APP_URL =
   process.env.NEXT_PUBLIC_CHECKOUT_APP_URL || "http://localhost:3002";
 
 const SHARED_APP_URL =
-  process.env.NEXT_PUBLIC_SHARED_APP_URL || "http://localhost:3003";
+  "http://localhost:3003";
 
 const renderRemotes = (isServer) => {
   const location = isServer ? "ssr" : "chunks";
@@ -24,6 +24,16 @@ const nextConfig = {
   reactStrictMode: true,
 
   webpack(config, { isServer }) {
+    // حل مشکل resolve ماژول‌های React
+    config.resolve = {
+      ...config.resolve,
+      alias: {
+        ...config.resolve.alias,
+        "react/jsx-runtime": require.resolve("react/jsx-runtime"),
+        "react/jsx-dev-runtime": require.resolve("react/jsx-dev-runtime"),
+      },
+    };
+
     config.plugins.push(
       new NextFederationPlugin({
         name: "host",
@@ -34,10 +44,12 @@ const nextConfig = {
           react: { singleton: true, eager: true },
           "react-dom": { singleton: true, eager: true },
         },
-        // shared: {},
-        // extraOptions:{
-        //   exposePages: true
-        // }
+        extraOptions: {
+          exposePages: true,
+          automaticAsyncBoundary: true,
+          enableUrlLoaderFix: true,
+          skipSharingNextInternals: true, // این خط مهم است
+        },
       })
     );
 
