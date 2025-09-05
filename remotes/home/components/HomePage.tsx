@@ -1,7 +1,10 @@
-'use client';
+"use client"
 
+import axios from 'axios';
+import api from '../../../request'
 import dynamic from 'next/dynamic';
-import React, { useState } from 'react';
+// import { useRouter } from 'next/navigation'
+import React, { useEffect, useState } from 'react';
 
 const Icon = dynamic(
   () => import('shared/Icon'),
@@ -12,69 +15,35 @@ const Footer = dynamic(
   { ssr: false }
 );
 
+interface BookShopHomeProps {
+  onClick?: any;
+  title?: string;
+}
 
 
-const BookShopHome = () => {
+const BookShopHome: React.FC<BookShopHomeProps> = ({ title, onClick }) => {
+  const [data, setData] = useState<any>([]);
   const [cartItems, setCartItems] = useState(3);
   const [searchQuery, setSearchQuery] = useState('');
+  // const router = useRouter();
 
-  // داده‌های نمونه برای کتاب‌ها
-  const books = [
-    {
-      id: 1,
-      title: "هزار خورشید تابان",
-      author: "خالد حسینی",
-      price: 45.00,
-      rating: 4.8,
-      image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "رمان"
-    },
-    {
-      id: 2,
-      title: "انسان خردمند",
-      author: "یووال نوح هراری",
-      price: 52.00,
-      rating: 4.7,
-      image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "تاریخ"
-    },
-    {
-      id: 3,
-      title: "اثر مرکب",
-      author: "دارن هاردی",
-      price: 38.00,
-      rating: 4.5,
-      image: "https://images.unsplash.com/photo-1536746803623-cef87080c7b2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "توسعه فردی"
-    },
-    {
-      id: 4,
-      title: "قدرت عادت",
-      author: "چارلز داهیگ",
-      price: 42.00,
-      rating: 4.6,
-      image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "روانشناسی"
-    },
-    {
-      id: 5,
-      title: "بیگانه",
-      author: "آلبر کامو",
-      price: 36.00,
-      rating: 4.4,
-      image: "https://images.unsplash.com/photo-1629992101753-56d196c8aabb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "ادبیات کلاسیک"
-    },
-    {
-      id: 6,
-      title: "چشم‌هایش",
-      author: "بزرگ علوی",
-      price: 40.00,
-      rating: 4.9,
-      image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-      category: "ادبیات فارسی"
+  console.log('title 3 :', title)
+
+
+  const getProducts = async () => {
+    const res = await axios.get('https://dummyjson.com/products');
+    console.log({ res: res?.data })
+
+    if (res?.status === 200) {
+      setData(res?.data?.products)
     }
-  ];
+
+    return res?.data
+  }
+
+  useEffect(() => {
+    getProducts();
+  }, [])
 
   // دسته‌بندی‌ها
   const categories = [
@@ -86,6 +55,10 @@ const BookShopHome = () => {
     { name: "ادبیات فارسی", count: 115 }
   ];
 
+
+
+
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* هدر */}
@@ -95,7 +68,7 @@ const BookShopHome = () => {
             {/* لوگو */}
             <div className="flex items-center space-x-2">
               <Icon name="FaBook" className="text-xl" />
-              <span className="text-xl font-bold text-gray-800">کتاب‌باز</span>
+              <span className="text-xl font-bold text-gray-800">{title}</span>
             </div>
 
             {/* نوار جستجو */}
@@ -125,7 +98,7 @@ const BookShopHome = () => {
                   </span>
                 )}
               </button>
-              <button className="flex items-center space-x-2 text-gray-600 hover:text-blue-600">
+              <button className="flex items-center space-x-2 text-gray-600 hover:text-blue-600" onClick={onClick}>
                 <Icon name="FaUser" className="text-xl" />
                 <span>حساب کاربری</span>
               </button>
@@ -181,28 +154,28 @@ const BookShopHome = () => {
             </button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {books.map(book => (
-              <div key={book.id} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+            {data?.map((book: any) => (
+              <div key={book?.description} className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
                 <div className="relative">
-                  <img src={book.image} alt={book.title} className="w-full h-48 object-cover" />
+                  <img src={book?.images?.[0]} alt={book?.brand} className="w-full h-48 object-cover" />
                   <button className="absolute top-2 right-2 bg-white p-2 rounded-full shadow-md hover:text-red-500 transition">
                     <Icon name="FaHeart" className="text-xl" />
                   </button>
                 </div>
                 <div className="p-4">
-                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">{book.category}</span>
-                  <h3 className="font-bold text-lg mt-2 mb-1 text-gray-800">{book.title}</h3>
-                  <p className="text-gray-600 text-sm mb-2">{book.author}</p>
+                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">{book?.category}</span>
+                  <h3 className="font-bold text-lg mt-2 mb-1 text-gray-800">{book?.brand}</h3>
+                  <p className="text-gray-600 text-sm mb-2">{book?.availabilityStatus}</p>
                   <div className="flex items-center justify-between mt-4">
                     <div className="flex items-center">
                       <div className="flex text-yellow-400">
-                        {[...Array(5)].map((_, i) => (
-                          <Icon name="FaStar" key={i} className={i < Math.floor(book.rating) ? "fill-current" : "text-gray-300"} />
+                        {book?.reviews?.map((_: any, i: number) => (
+                          <Icon name="FaStar" key={i} className={i < Math.floor(_?.rating) ? "fill-current" : "text-gray-300"} />
                         ))}
                       </div>
-                      <span className="text-xs text-gray-500 mr-1">({book.rating})</span>
+                      <span className="text-xs text-gray-500 mr-1">({book?.rating})</span>
                     </div>
-                    <span className="font-bold text-blue-600">{book.price.toLocaleString()} تومان</span>
+                    <span className="font-bold text-blue-600">{book?.price.toLocaleString()} تومان</span>
                   </div>
                   <button className="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
                     افزودن به سبد خرید

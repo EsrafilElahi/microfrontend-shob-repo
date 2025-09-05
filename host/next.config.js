@@ -46,9 +46,9 @@ const nextConfig = {
         },
         extraOptions: {
           exposePages: true,
-          automaticAsyncBoundary: true,
-          enableUrlLoaderFix: true,
-          skipSharingNextInternals: true, // این خط مهم است
+          // automaticAsyncBoundary: true,
+          // enableUrlLoaderFix: true,
+          // skipSharingNextInternals: true, // این خط مهم است
         },
       })
     );

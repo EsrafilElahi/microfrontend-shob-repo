@@ -17,7 +17,7 @@ const HomePage = dynamic(
 export default function Home() {
   return (
     <>
-      <HomePage />
+      <HomePage title='کتاب‌باز' />
     </>
   );
 }
